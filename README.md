@@ -12,20 +12,25 @@ Applying for Fall 2027 PhD entry (applications due Dec 2026 – Jan 2027) in Emb
 
 ## Featured Work
 
-**[wm-audit](https://github.com/dafahaha/wm-audit)** — preregistered single-machine CPU audit suite that disentangles world-model *perceptual fidelity* (next-frame MSE / SSIM / NLL, plus fixed-filter stand-ins for LPIPS / rollout FVD — deterministic random-conv filter banks, not learned VGG/AlexNet backbones) from *control utility* (whether a planner can actually solve the task). A locked-scale run on one env (pixel_nav, 5 seeds × 3 capacities, 200k train steps, n=15) met the pre-registered H1 threshold, but pixel fidelity barely tracks closed-loop return (ρ=0.02; 95% CI crosses zero, Holm-adjusted p=1.0) — a weak, non-significant signal, not an established finding. H2 was contradicted (control-relevant diagnostics ρ=−0.10, below the 0.6 threshold), and H3 reversed: INT8 compression degraded the pixel composite (0.78) more than the control/calibration composite (0.42), the opposite of the pre-registered direction. Diagnostic collinearity fell from five identical rank patterns at n=9 to two at n=15. Both pre-registered environments are now executed at locked scale (2/2): the second one, `dm_control.cartpole_swingup`, ran on GitHub-hosted runners (5 seed shards, 200k train steps × 100k collect steps × 3 capacities) and repeated the pattern rather than rescuing it — H1 ρ=+0.13 with a 95% CI of [−0.48, +0.69], H2 +0.30 against the 0.6 bar, H3 reversed again at 1.58 vs 1.37. Two of the nine diagnostics are unmeasurable in that environment and are reported as `null` rather than as numbers, and the return axis carries only 9 distinct values across the 15 float rows; both limits are machine-readable in the committed result JSON.
+**[wm-audit](https://github.com/dafahaha/wm-audit)** — preregistered single-machine CPU audit suite that disentangles world-model *perceptual fidelity* (next-frame MSE / SSIM / NLL, plus fixed-filter stand-ins for LPIPS / rollout FVD — deterministic random-conv filter banks, not learned VGG/AlexNet backbones) from *control utility* (whether a planner can actually solve the task).
+
+Locked-scale run on `pixel_nav` (5 seeds × 3 capacities, 200k train steps, n=15): the pre-registered H1 threshold was met, but pixel fidelity barely tracks closed-loop return (ρ=0.02; 95% CI crosses zero, Holm-adjusted p=1.0) — a weak, non-significant signal, not an established finding. H2 was contradicted (control-relevant diagnostics ρ=−0.10, below the 0.6 threshold), and H3 reversed: INT8 compression degraded the pixel composite (0.78) more than the control/calibration composite (0.42), the opposite of the pre-registered direction. Diagnostic collinearity fell from five identical rank patterns at n=9 to two at n=15.
+
+Both pre-registered environments are now executed at locked scale (2/2). The second one, `dm_control.cartpole_swingup`, ran on GitHub-hosted runners (5 seed shards, 200k train steps × 100k collect steps × 3 capacities) and repeated the pattern rather than rescuing it — H1 ρ=+0.13 with a 95% CI of [−0.48, +0.69], H2 +0.30 against the 0.6 bar, H3 reversed again at 1.58 vs 1.37. Two of the nine diagnostics are unmeasurable in that environment and are reported as `null` rather than as numbers, and the return axis carries only 9 distinct values across the 15 float rows; both limits are machine-readable in the committed result JSON.
 
 **[TransitTruth](https://github.com/dafahaha/transit-truth)** — open-source auditing tool that verifies whether an AI API relay actually serves the advertised model, using statistical behavioral fingerprints (chi-square / KS tests, Bayesian updating). A guided offline demo walks through the check with bundled seed data; the real audit runs locally. The technical report measures the two baselines' distribution distance (gpt-4o vs gpt-4o-mini, TVD up to 0.90) and, separately, the combined pipeline's in-distribution resubstitution posterior (91.3% on the baseline's own reference — self-consistency, not held-out accuracy). Complements single-token fingerprinting work by focusing on fine-grained same-family distinctions.
-&nbsp;&nbsp;&nbsp;[Tech Report (PDF)](https://github.com/dafahaha/transit-truth/blob/main/docs/tech_report.pdf) · [Live Demo](https://dafahaha.github.io/transit-truth/)
+
+- [Tech Report (PDF)](https://github.com/dafahaha/transit-truth/blob/main/docs/tech_report.pdf) · [Live Demo](https://dafahaha.github.io/transit-truth/)
 
 **[embodied-offpolicy-study](https://github.com/dafahaha/embodied-offpolicy-study)** — a Soft Actor-Critic implementation written from scratch in PyTorch (no Stable-Baselines3), run as a preregistered two-arm controlled study with a logged third-arm (FixedAlpha) amendment on Hopper-v4 (CPU, 120k env steps, 3 seeds/arm): Baseline (reward scale 1.0) vs RewardScaled (0.1) vs FixedAlpha (automatic temperature off, scale 0.1, α fixed at 0.2). Mean return ± SD (final window 105k–120k, n=3/arm): Baseline 1085±698, RewardScaled 1118±623, FixedAlpha 1404±632. Welch p: Baseline–FixedAlpha 0.59, Baseline–RewardScaled 0.95, FixedAlpha–RewardScaled 0.61; ANOVA F=0.22, p=0.81 — no statistically distinguishable effect detected (n=3). At 60k the reward-scaled arm looked ~3× better; extending to the preregistered 120k budget and adding the fixed-temperature control arm overturned that apparent gain as early seed noise.
 
-**[rl-deploy-bench](https://github.com/dafahaha/rl-deploy-bench)** — cross-platform RL deployment and benchmarking toolkit. Export SB3 policies to ONNX/TorchScript and quantize to FP16/INT8, then benchmark latency, throughput, and accuracy across GPU and CPU from one config-driven CLI with auto-generated HTML reports. An experimental standalone TensorRT engine-builder is included but not yet wired into the benchmark harness; Jetson/edge is a target deployment path, not yet measured on device.
+**[rl-deploy-bench](https://github.com/dafahaha/rl-deploy-bench)** — cross-platform RL deployment and benchmarking toolkit. Export SB3 policies to ONNX/TorchScript and quantize to FP16/INT8, then benchmark latency, throughput, and accuracy from one config-driven CLI with auto-generated HTML reports. The committed benchmark numbers are CPU-only; GPU execution is supported but not yet measured on a GPU. An experimental standalone TensorRT engine-builder is included but not yet wired into the benchmark harness; Jetson/edge is a target deployment path, not yet measured on device.
 
 ---
 
 ## Open Source Contributions
 
-**Merged — code fixes (5)**
+**Merged — code fixes (7)**
 
 | Project | PR | Contribution |
 |---------|-----|-------------|
@@ -34,6 +39,8 @@ Applying for Fall 2027 PhD entry (applications due Dec 2026 – Jan 2027) in Emb
 | [learnsyslab/gym-pybullet-drones](https://github.com/learnsyslab/gym-pybullet-drones/pull/319) | #319 | Converted print()+exit() error paths to raised exceptions across 8 files |
 | [MichalBortkiewicz/JaxGCRL](https://github.com/MichalBortkiewicz/JaxGCRL/pull/65) | #65 | Fixed XML path resolution across all arm manipulation environments |
 | [RLE-Bench/RLE-Bench](https://github.com/RLE-Bench/RLE-Bench/pull/9) | #9 | Recorded per-trial status/failure reason/timing in `summary.json`; fixed embedded final-step reward resolution. The maintainer closed the issue this addressed (#8) as completed, citing "fixed by #9" |
+| [thu-ml/tianshou](https://github.com/thu-ml/tianshou/pull/1315) | #1315 | Fixed pickled policy restore under the PyTorch 2.6 `weights_only` default |
+| [uoe-agents/epymarl](https://github.com/uoe-agents/epymarl/pull/92) | #92 | Fixed registration of multi-digit versioned PettingZoo environments |
 
 **Merged — community & documentation (5, not code fixes)**
 
@@ -47,17 +54,15 @@ Applying for Fall 2027 PhD entry (applications due Dec 2026 – Jan 2027) in Emb
 
 | Project | PR | Contribution |
 |---------|-----|-------------|
-| [thu-ml/tianshou](https://github.com/thu-ml/tianshou/pull/1315) | #1315 | Fixed pickled policy restore under PyTorch 2.6 `weights_only` default |
+| [redai-studio/Relax](https://github.com/redai-studio/Relax/pull/294) | #294 | Adds a bare-metal installation guide for restricted hosts, with sidebar navigation |
 | [ContinualAI/avalanche](https://github.com/ContinualAI/avalanche/pull/1701) | #1701 | Fixed MASPlugin raising on zero loss (falsy check) |
-| [uoe-agents/epymarl](https://github.com/uoe-agents/epymarl/pull/92) | #92 | Fixed registration of multi-digit versioned PettingZoo envs |
-| [vllm-project/vllm](https://github.com/vllm-project/vllm/pull/57400) | #57400 | Fixed `system_fingerprint=null` emitted under fingerprint-mode=none |
 | [huggingface/datasets](https://github.com/huggingface/datasets/pull/8633) | #8633 | Accepted `pathlib.Path` in load/save_to_disk |
 | [huggingface/diffusers](https://github.com/huggingface/diffusers/pull/14796) | #14796 | Fixed undefined attribute in TangentialClassifierFreeGuidance |
 | [google/brax](https://github.com/google/brax/pull/676) | #676 | Fixed EpisodeWrapper metrics accumulation with action_repeat |
 | [AI4Finance-Foundation/ElegantRL](https://github.com/AI4Finance-Foundation/ElegantRL/pull/488) | #488 | Fixed `argmax`→`max` in get_cumulative_rewards |
 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas/pull/68968) | #68968 | Fixed `to_html` href escaping with render_links + escape |
 
-Other early exploratory PRs across smaller RL/ML projects remain open or unanswered — part of the broad phase noted above, not deep work.
+Other early exploratory PRs across smaller RL/ML projects remain open, closed, or unanswered — part of the broad phase noted above, not deep work.
 
 ---
 
